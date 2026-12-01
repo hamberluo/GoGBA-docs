@@ -106,7 +106,7 @@
             <div class="content-page">
                 <h1 data-i18n="privacy.title">Privacy Policy</h1>
 
-                <p class="policy-meta" data-i18n-html="privacy.updated"><em>Last updated: November 26, 2026</em></p>
+                <p class="policy-meta" data-i18n-html="privacy.updated"><em>Last updated: December 1, 2026</em></p>
 
                 <p data-i18n="privacy.intro">
                     This Privacy Policy describes how GoGBA ("we", "our", or "us") collects, uses,
@@ -124,11 +124,7 @@
                 <h3 data-i18n="privacy.s1.2.title">1.2 Automatically Collected Information</h3>
                 <p data-i18n="privacy.s1.2.intro">The App may collect the following information:</p>
                 <ul>
-                    <li data-i18n-html="privacy.s1.2.games">
-                        <strong>Game Files:</strong> The App accesses game ROM files (<code>.gba</code>, <code>.gbc</code>, <code>.gb</code>, or archives such as <code>.zip</code> containing them) that
-                        you select through your device's file system. These files remain on your device
-                        and are never transmitted to us or any third party.
-                    </li>
+                    <li data-i18n-html="privacy.s1.2.games"><strong>Game Files:</strong> The App accesses game ROM files (<code>.gba</code>, <code>.gbc</code>, <code>.gb</code>, or archives such as <code>.zip</code> containing them) that you select through your device's file system. These files remain on your device and are never transmitted to us or any third party (with PC transfer, they go only to the computer you pair; see Section 1.10).</li>
                     <li data-i18n-html="privacy.s1.2.saves"><strong>Save Files:</strong> Game save files (.sav files) are stored locally on your device. By default, we do not access, collect, or transmit your save data. If you enable the optional Cloud Save feature (requires Premium), save files may be uploaded to Google Drive, iCloud or Nut Store, depending on the provider you choose. If you use link play, your save file is sent directly to the other players' devices as described in Section 1.8.</li>
                     <li data-i18n-html="privacy.s1.2.config">
                         <strong>App Configuration:</strong> Settings such as theme preferences, language
@@ -190,6 +186,9 @@
                 <h3 data-i18n="privacy.s1.9.title">1.9 Website Purchases and Activation Codes</h3>
                 <p data-i18n-html="privacy.s1.9.body1">The Android version downloaded from our website (gogba.xyz) is unlocked with activation codes bought on that website. When you place an order, the product you chose and, if you enter it, your email address are sent to our server; payment is made with WeChat Pay through the payment service Hupijiao (xunhupay.com), which receives the order number, product name and amount, and we do not receive your payment details or WeChat account. We keep the order number, product, amount, payment status and times, the payment transaction number, the activation code and the optional email address so that you can retrieve your code and we can help with the order.</p>
                 <p data-i18n-html="privacy.s1.9.body2">When you enter an activation code in the App, it sends the code, a random installation identifier the App generates itself (not a hardware identifier) and your device's model name to our server, which binds the code to up to three devices and returns a signed certificate. The App renews that certificate from time to time and can list and unbind the devices linked to your code. The server runs on Tencent CloudBase. The App Store and Google Play versions do not use this service.</p>
+                <h3 data-i18n="privacy.s1.10.title">1.10 PC Transfer (Optional)</h3>
+                <p data-i18n="privacy.s1.10.body1">PC transfer (a Premium feature) lets a browser on your computer, or a WebDAV client such as Finder or rclone, manage your GoGBA library over your local network. While the PC transfer screen is open, the App runs a small web server on your device, reachable only at its local network address. Each time you open the screen, a new random 6-digit pairing code is created. Your library cannot be accessed without it, and a computer that enters a wrong code too many times is locked out until you open the screen again.</p>
+                <p data-i18n="privacy.s1.10.body2">A paired computer can view, download, upload, replace and delete your game ROMs, save files, cheats, covers, cartridge labels and GXA packs. These files travel directly between your device and that computer; nothing passes through our servers or any third party. The connection is not encrypted (plain HTTP), so use PC transfer only on a Wi-Fi network you trust. The server stops as soon as you leave the PC transfer screen.</p>
 
                 <h2 data-i18n="privacy.s2.title">2. How We Use Your Information</h2>
                 <p data-i18n="privacy.s2.intro">We use the information collected solely for the following purposes:</p>
@@ -200,6 +199,7 @@
                     <li data-i18n="privacy.s2.item4">When you use AI Screen Translation, to send the captured screen and related parameters
                         to Google's AI services solely to generate translations you requested</li>
                     <li data-i18n="privacy.s2.item5">When you use link play, to send game information, your save file and button inputs directly to the other players' devices so the linked game can run</li>
+                    <li data-i18n="privacy.s2.item6">When you use PC transfer, to serve your library to the computer you paired on your local network</li>
                 </ul>
 
                 <h2 data-i18n="privacy.s3.title">3. Data Storage and Security</h2>
@@ -270,7 +270,7 @@
                     to third parties as described in this Policy (for example, Cloud Save,
                     RetroAchievements, crash reports, or AI Screen Translation).
                 </p>
-                <p data-i18n="privacy.s5.body2">Data is only transmitted to the services and devices you explicitly use: RetroAchievements (for achievements); for Cloud Save, to Google Drive, iCloud or Nut Store—whichever provider you choose; and if you use AI Screen Translation, to Google (Gemini) or Moonshot AI (Kimi)—whichever you set up—as described in Section 1.7. When you use link play, game information, your save file and button inputs go directly to the other players' devices on your local network, as described in Section 1.8. Usage statistics are sent to Google Firebase Analytics as described in Section 1.2. If you buy or enter an activation code for the Android version from our website, order and activation data go to our server as described in Section 1.9. We do not operate servers that receive your game ROMs, save files or payment details. You can use the App without signing in to RetroAchievements, enabling Cloud Save, using link play, making a purchase, or using AI Screen Translation.</p>
+                <p data-i18n="privacy.s5.body2">Data is only transmitted to the services and devices you explicitly use: RetroAchievements (for achievements); for Cloud Save, to Google Drive, iCloud or Nut Store—whichever provider you choose; and if you use AI Screen Translation, to Google (Gemini) or Moonshot AI (Kimi)—whichever you set up—as described in Section 1.7. When you use link play, game information, your save file and button inputs go directly to the other players' devices on your local network, as described in Section 1.8. When you use PC transfer, your game files and saves go directly to the computer you paired on your local network, as described in Section 1.10. Usage statistics are sent to Google Firebase Analytics as described in Section 1.2. If you buy or enter an activation code for the Android version from our website, order and activation data go to our server as described in Section 1.9. We do not operate servers that receive your game ROMs, save files or payment details. You can use the App without signing in to RetroAchievements, enabling Cloud Save, using link play, using PC transfer, making a purchase, or using AI Screen Translation.</p>
 
                 <h2 data-i18n="privacy.s6.title">6. Children's Privacy</h2>
                 <p data-i18n="privacy.s6.body1">
@@ -304,6 +304,7 @@
                     <li data-i18n="privacy.s7.item8">Avoid using AI Screen Translation if you do not want game screen images processed by Google</li>
                     <li data-i18n="privacy.s7.item9">Remove your AI translation API key or your Nut Store credentials from the App's settings at any time</li>
                     <li data-i18n="privacy.s7.link">End link play at any time, and on iOS deny Local Network permission if you do not want GoGBA to find or host rooms</li>
+                    <li data-i18n="privacy.s7.transfer">Leave the PC transfer screen at any time to stop sharing your library; each visit uses a new pairing code</li>
                     <li data-i18n="privacy.s7.item10">Contact us with questions about your privacy</li>
                 </ul>
 
