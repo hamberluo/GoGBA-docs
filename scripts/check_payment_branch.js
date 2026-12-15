@@ -80,9 +80,18 @@ expect('nothing pending resumes nothing', pendingOrder('', storage(null)) === nu
 expect('no storage at all resumes nothing', pendingOrder('', null) === null);
 expect('corrupt storage resumes nothing', pendingOrder('', storage('{not json')) === null);
 
+// Back from the cashier unpaid, the resumed card shows only "waiting" and the
+// stored order brings it back on every visit: each card needs a way out.
+const qrStages = html.match(/<div class="pay-stage pay-stage-qr"[\s\S]*?\n {24}<\/div>/g) || [];
+expect('every card should have a QR stage', qrStages.length === 2);
+expect('every waiting stage should offer a restart', qrStages.every((s) => s.includes('class="pay-restart"')));
+const restart = html.match(/'\.pay-restart'\)\.addEventListener\('click'[\s\S]*?\n {16}\}\);/);
+expect('restart should drop the stored order and return to the form',
+  !!restart && restart[0].includes('forget()') && restart[0].includes("showStage('form')"));
+
 if (failures.length) {
   console.error('✗ payment branch failures:');
   for (const f of failures) console.error(`    ${f}`);
   process.exit(1);
 }
-console.log('✓ payment branch (phone → cashier, desktop → QR; resume from query or storage)');
+console.log('✓ payment branch (phone → cashier, desktop → QR; resume from query or storage; restart from waiting)');
