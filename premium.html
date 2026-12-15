@@ -371,6 +371,7 @@
                             </ol>
                             <p class="pay-mobile" hidden><span data-i18n-html="pr.mobile">正在打开微信支付…<br>没有自动跳转？</span><a class="pay-open" href="#" rel="noopener" data-i18n="pr.payopen">点此继续支付</a></p>
                             <p class="pay-note pay-waiting" data-i18n-html="pr.waiting"><span class="spinner"></span>等待支付结果，支付完成后请回到本页。</p>
+                            <p class="pay-foot"><a href="#" class="pay-restart" data-i18n="pr.restart">没付成功？重新下单</a></p>
                         </div>
 
                         <div class="pay-stage pay-stage-done" hidden>
@@ -419,6 +420,7 @@
                             </ol>
                             <p class="pay-mobile" hidden><span data-i18n-html="pr.mobile">正在打开微信支付…<br>没有自动跳转？</span><a class="pay-open" href="#" rel="noopener" data-i18n="pr.payopen">点此继续支付</a></p>
                             <p class="pay-note pay-waiting" data-i18n-html="pr.waiting"><span class="spinner"></span>等待支付结果，支付完成后请回到本页。</p>
+                            <p class="pay-foot"><a href="#" class="pay-restart" data-i18n="pr.restart">没付成功？重新下单</a></p>
                         </div>
 
                         <div class="pay-stage pay-stage-done" hidden>
@@ -607,6 +609,8 @@
                 };
                 if (!btn || !panel || !next) return;
 
+                var pollGeneration = 0;
+
                 function showStage(name) {
                     Object.keys(stages).forEach(function (key) {
                         stages[key].hidden = key !== name;
@@ -684,8 +688,10 @@
                     // decides when to stop showing a QR code.
                     var delay = 2000;
                     var deadline = Date.now() + 15 * 60 * 1000;
+                    var generation = ++pollGeneration;
 
                     (function check() {
+                        if (generation !== pollGeneration) return;
                         if (Date.now() > deadline) {
                             card.querySelector('.pay-waiting').textContent =
                                 t('pr.timeout', '等待超时。若已完成支付，请联系客服并提供订单号 ') + orderNo;
@@ -764,6 +770,22 @@
                     pollUntilPaid(orderNo);
                     panel.scrollIntoView({ block: 'nearest' });
                 }
+
+                // Back from the cashier without paying, the page has no way to
+                // reach the cashier again and the stored order keeps it there
+                // on every visit; the only way out is a fresh order.
+                card.querySelector('.pay-restart').addEventListener('click', function (event) {
+                    event.preventDefault();
+                    pollGeneration++;
+                    forget();
+                    card.querySelector('.qr-wrap').hidden = false;
+                    card.querySelector('.qr-steps').hidden = false;
+                    card.querySelector('.pay-mobile').hidden = true;
+                    card.querySelector('.pay-waiting').innerHTML =
+                        t('pr.waiting', '<span class="spinner"></span>等待支付结果，支付完成后请回到本页。');
+                    next.disabled = false;
+                    showStage('form');
+                });
 
                 // A disabled buy button means sales are paused: an order left in
                 // storage from before is dropped rather than resumed, or the
