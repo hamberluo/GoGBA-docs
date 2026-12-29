@@ -21,7 +21,7 @@
     <!-- Primary Meta Tags -->
     <title>Privacy Policy - GoGBA</title>
     <meta name="title" content="Privacy Policy - GoGBA">
-    <meta name="description" content="GoGBA Privacy Policy. Core data stored locally. Optional Cloud Save, Premium, and AI Screen Translation (screenshots processed by Google AI). Optional RetroAchievements and Crashlytics.">
+    <meta name="description" content="GoGBA Privacy Policy. Core data stored locally. Optional Cloud Save, Premium, and AI Screen Translation (screenshots processed by Google AI). Optional RetroAchievements. Automatic crash reports.">
     <meta name="keywords" content="GoGBA privacy policy, GBA emulator privacy, GBC emulator, Game Boy emulator, data protection, mobile emulator privacy, in-app purchase, cloud save, premium, AI translation, screen translation, Firebase AI, Gemini">
     <meta name="robots" content="index, follow">
     
@@ -61,7 +61,7 @@
       "name": "Privacy Policy - GoGBA",
       "description": "GoGBA Privacy Policy - Learn how we protect your data",
       "url": "https://gogba.xyz/privacy-policy.html",
-      "dateModified": "2026-09-27"
+      "dateModified": "2026-12-29"
     }
     </script>
 </head>
@@ -106,7 +106,7 @@
             <div class="content-page">
                 <h1 data-i18n="privacy.title">Privacy Policy</h1>
 
-                <p class="policy-meta" data-i18n-html="privacy.updated"><em>Last updated: December 1, 2026</em></p>
+                <p class="policy-meta" data-i18n-html="privacy.updated"><em>Last updated: December 29, 2026</em></p>
 
                 <p data-i18n="privacy.intro">
                     This Privacy Policy describes how GoGBA ("we", "our", or "us") collects, uses,
@@ -139,11 +139,7 @@
                 </ul>
 
                 <h3 data-i18n="privacy.s1.3.title">1.3 Crash Reports</h3>
-                <p data-i18n="privacy.s1.3.body">
-                    If you enable crash reporting (via Firebase Crashlytics), we may collect anonymous
-                    crash reports to help improve the App's stability. These reports do not contain
-                    personal information or game data.
-                </p>
+                <p data-i18n="privacy.s1.3.body">When the App crashes or runs into an error, it automatically sends a report to Firebase Crashlytics (Google) and, in versions that include it, Sentry (Functional Software, Inc.; stored in the United States). We use these reports only to find and fix problems. A report contains the error message and code location, the App version, device model, system version and state (such as free memory and language), recent App events, and a random installation identifier that is not tied to your name or any account. Sentry also derives an approximate region from the IP address the report is sent from. We do not attach ROM or save files, but an error message may include a file name.</p>
 
                 <h3 data-i18n="privacy.s1.4.title">1.4 RetroAchievements</h3>
                 <p data-i18n="privacy.s1.4.body1">
@@ -224,15 +220,13 @@
                     when you use that feature; it is not stored on servers we operate.
                 </p>
                 <p data-i18n="privacy.s3.backup">Data backup files you export (Settings → Storage &amp; Data → Data backup) are created on your device and contain your game saves and cheats. They are saved wherever you choose and are never sent to us.</p>
-                <p data-i18n="privacy.s3.retention">Data retention: Apart from the website purchase and activation records described in Section 1.9, we do not retain user data on servers of our own. Data stored locally on your device (game files, save files, settings, cached covers) is kept until you delete it or uninstall the App. Data handled by third-party services you choose to use—RetroAchievements, Google Firebase, Google Drive, Apple iCloud, Nut Store, or the AI translation provider you set up—is retained according to those providers' own retention policies, which are linked in Section 4.</p>
+                <p data-i18n="privacy.s3.retention">Data retention: Apart from the website purchase and activation records described in Section 1.9, we do not retain user data on servers of our own. Data stored locally on your device (game files, save files, settings, cached covers) is kept until you delete it or uninstall the App. Data handled by third-party services—RetroAchievements, Google Firebase, Sentry, Google Drive, Apple iCloud, Nut Store, or the AI translation provider you set up—is retained according to those providers' own retention policies, which are linked in Section 4.</p>
 
                 <h2 data-i18n="privacy.s4.title">4. Third-Party Services</h2>
                 <p data-i18n="privacy.s4.intro">The App uses the following third-party services:</p>
                 <ul>
-                    <li data-i18n-html="privacy.s4.crashlytics">
-                        <strong>Firebase Crashlytics:</strong> For crash reporting (optional).
-                        See <a href="https://firebase.google.com/support/privacy">Firebase Privacy Policy</a>.
-                    </li>
+                    <li data-i18n-html="privacy.s4.crashlytics"><strong>Firebase Crashlytics:</strong> For crash and error reports (see Section 1.3). See <a href="https://firebase.google.com/support/privacy">Firebase Privacy Policy</a>.</li>
+                    <li data-i18n-html="privacy.s4.sentry"><strong>Sentry:</strong> For crash and error reports (see Section 1.3). See <a href="https://sentry.io/privacy/">Sentry Privacy Policy</a>.</li>
                     <li data-i18n-html="privacy.s4.analytics"><strong>Firebase Analytics:</strong> For usage statistics that help improve the App (see Section 1.2). See <a href="https://firebase.google.com/support/privacy">Firebase Privacy Policy</a>.</li>
                     <li data-i18n-html="privacy.s4.remote"><strong>Firebase Remote Config:</strong> To deliver app-wide configuration (such as which AI model screen translation uses). See <a href="https://firebase.google.com/support/privacy">Firebase Privacy Policy</a>.</li>
                     <li data-i18n-html="privacy.s4.ai"><strong>Google Gemini API:</strong> For optional AI Screen Translation when you choose Gemini and enter your own API key. Game screen images and related request data are sent to Google for processing. See <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and <a href="https://ai.google.dev/gemini-api/terms">Gemini API Terms</a>.</li>
@@ -264,13 +258,8 @@
                 </ul>
 
                 <h2 data-i18n="privacy.s5.title">5. Data Sharing</h2>
-                <p data-i18n="privacy.s5.body1">
-                    We do not sell, trade, or otherwise transfer your information to third parties.
-                    Your ROM files are not uploaded to us. Optional features may transmit certain data
-                    to third parties as described in this Policy (for example, Cloud Save,
-                    RetroAchievements, crash reports, or AI Screen Translation).
-                </p>
-                <p data-i18n="privacy.s5.body2">Data is only transmitted to the services and devices you explicitly use: RetroAchievements (for achievements); for Cloud Save, to Google Drive, iCloud or Nut Store—whichever provider you choose; and if you use AI Screen Translation, to Google (Gemini) or Moonshot AI (Kimi)—whichever you set up—as described in Section 1.7. When you use link play, game information, your save file and button inputs go directly to the other players' devices on your local network, as described in Section 1.8. When you use PC transfer, your game files and saves go directly to the computer you paired on your local network, as described in Section 1.10. Usage statistics are sent to Google Firebase Analytics as described in Section 1.2. If you buy or enter an activation code for the Android version from our website, order and activation data go to our server as described in Section 1.9. We do not operate servers that receive your game ROMs, save files or payment details. You can use the App without signing in to RetroAchievements, enabling Cloud Save, using link play, using PC transfer, making a purchase, or using AI Screen Translation.</p>
+                <p data-i18n="privacy.s5.body1">We do not sell, trade, or otherwise transfer your information to third parties. Your ROM files are not uploaded to us. Optional features may transmit certain data to third parties as described in this Policy (for example, Cloud Save, RetroAchievements, or AI Screen Translation). Usage statistics and crash reports are sent automatically, as described in Sections 1.2 and 1.3.</p>
+                <p data-i18n="privacy.s5.body2">Apart from usage statistics, crash reports and the automatic requests listed in Section 4, data is only transmitted to the services and devices you explicitly use: RetroAchievements (for achievements); for Cloud Save, to Google Drive, iCloud or Nut Store—whichever provider you choose; and if you use AI Screen Translation, to Google (Gemini) or Moonshot AI (Kimi)—whichever you set up—as described in Section 1.7. When you use link play, game information, your save file and button inputs go directly to the other players' devices on your local network, as described in Section 1.8. When you use PC transfer, your game files and saves go directly to the computer you paired on your local network, as described in Section 1.10. Usage statistics are sent to Google Firebase Analytics as described in Section 1.2, and crash reports to Firebase Crashlytics and Sentry as described in Section 1.3. If you buy or enter an activation code for the Android version from our website, order and activation data go to our server as described in Section 1.9. We do not operate servers that receive your game ROMs, save files or payment details. You can use the App without signing in to RetroAchievements, enabling Cloud Save, using link play, using PC transfer, making a purchase, or using AI Screen Translation.</p>
 
                 <h2 data-i18n="privacy.s6.title">6. Children's Privacy</h2>
                 <p data-i18n="privacy.s6.body1">
@@ -296,7 +285,6 @@
                 <ul>
                     <li data-i18n="privacy.s7.item1">Access your data stored locally on your device</li>
                     <li data-i18n="privacy.s7.item2">Delete the App and all associated data at any time</li>
-                    <li data-i18n="privacy.s7.item3">Disable crash reporting in your device settings</li>
                     <li data-i18n="privacy.s7.item4">Sign out of RetroAchievements at any time in GoGBA settings</li>
                     <li data-i18n="privacy.s7.item5">Manage or delete your RetroAchievements account directly through the RetroAchievements website</li>
                     <li data-i18n="privacy.s7.item6">Disable Cloud Save at any time in GoGBA settings to stop syncing save files</li>
