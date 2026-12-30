@@ -1,35 +1,30 @@
 // Every language dictionary must carry the same keys.
 //
-// A missing key throws nothing: it silently falls back to English, or renders
-// blank — visible only by switching to that language and opening that page.
+// A missing key throws nothing: the page keeps the text written in its HTML,
+// visible only by switching to that language and opening that page.
 const fs = require('fs');
+const vm = require('vm');
 
-const src = fs.readFileSync('js/i18n.js', 'utf8');
+const supported = fs.readFileSync('js/i18n.js', 'utf8').match(/SUPPORTED = \[([^\]]+)\]/)[1]
+  .split(',').map((s) => s.trim().replace(/'/g, ''));
 
-// Match the dictionaries themselves, so ordinary strings in the code
-// are not mistaken for keys.
-const dicts = {};
-for (const m of src.matchAll(/'([a-z]{2}(?:-[A-Za-z]+)?)':\s*\{([\s\S]*?)\n        \}/g)) {
-  dicts[m[1]] = new Set([...m[2].matchAll(/^\s*'([^']+)':/gm)].map((k) => k[1]));
+const window = {};
+for (const lang of supported) {
+  vm.runInNewContext(fs.readFileSync(`js/i18n/${lang}.js`, 'utf8'), { window });
 }
+const dicts = window.GoGBADict;
 
-const langs = Object.keys(dicts);
-if (langs.length < 2) {
-  console.error(`✗ i18n.js: parsed only ${langs.length} dictionaries — this check itself is broken`);
-  process.exit(1);
-}
-
-const [base, ...rest] = langs;
+const [base, ...rest] = supported;
 let bad = false;
 for (const lang of rest) {
-  const missing = [...dicts[base]].filter((k) => !dicts[lang].has(k));
-  const extra = [...dicts[lang]].filter((k) => !dicts[base].has(k));
+  const missing = Object.keys(dicts[base]).filter((k) => !(k in dicts[lang]));
+  const extra = Object.keys(dicts[lang]).filter((k) => !(k in dicts[base]));
   if (missing.length) {
-    console.error(`✗ i18n.js ${lang} missing keys: ${missing.slice(0, 5).join(', ')}`);
+    console.error(`✗ i18n/${lang}.js missing keys: ${missing.slice(0, 5).join(', ')}`);
     bad = true;
   }
   if (extra.length) {
-    console.error(`✗ i18n.js ${lang} extra keys: ${extra.slice(0, 5).join(', ')}`);
+    console.error(`✗ i18n/${lang}.js extra keys: ${extra.slice(0, 5).join(', ')}`);
     bad = true;
   }
 }

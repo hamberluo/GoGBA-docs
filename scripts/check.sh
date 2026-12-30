@@ -12,7 +12,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 fail=0
 
 # Standalone JS: a broken i18n.js shows up as the whole site untranslated.
-for f in js/*.js; do
+for f in js/*.js js/i18n/*.js; do
     [ -f "$f" ] || continue
     if ! node --check "$f" 2>/tmp/_err; then
         echo "✗ $f syntax error:"
@@ -22,6 +22,17 @@ for f in js/*.js; do
 done
 
 node scripts/check_i18n_keys.js || fail=1
+
+# The CDN keeps a path for 30 days, so a video changed under its old name would
+# not reach visitors.
+for f in videos/*.mp4; do
+    hash=$(md5 -q "$f")
+    case "$f" in
+        *-"${hash:0:8}".mp4) ;;
+        *) echo "✗ $f must be named after its MD5: ...-${hash:0:8}.mp4"; fail=1 ;;
+    esac
+    grep -q "https://dl.gogba.xyz/$f" index.html || { echo "✗ index.html does not use $f"; fail=1; }
+done
 node scripts/check_payment_branch.js || fail=1
 
 for f in *.html; do
