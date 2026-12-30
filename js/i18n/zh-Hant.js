@@ -102,7 +102,7 @@ window.GoGBADict['zh-Hant'] = {
     'reviews.r12': '<span class="hl">滿滿的回憶，謝謝！</span>',
     'home.hero.title': '卡帶牆\n裝進口袋',
     'home.hero.description': '在 iPhone、iPad 和 Android 上玩 Game Boy Advance、Game Boy Color 和 Game Boy 遊戲。不用註冊帳號。',
-    'home.video.label': '30 秒',
+    'home.video.label': '24 秒',
     'home.video.title': '動起來再看一遍',
     'home.video.alt': 'GoGBA 宣傳影片',
     'home.f.ads.label': '無廣告 · 無彈出視窗',

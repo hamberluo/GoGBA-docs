@@ -390,6 +390,8 @@ header {
     box-shadow: 0 40px 80px -30px rgba(30, 24, 56, 0.45);
 }
 
+.promo-video[hidden] { display: none; }
+
 .promo .download-badges {
     justify-content: center;
     margin-top: 2.5rem;

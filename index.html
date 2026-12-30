@@ -289,13 +289,18 @@ for your buttons.</h2>
              it is served from here because YouTube does not load in China. -->
         <section class="promo">
             <div class="container">
-                <span class="eyebrow" data-i18n="home.video.label">30 seconds</span>
+                <span class="eyebrow" data-i18n="home.video.label">24 seconds</span>
                 <h2 class="section-title" data-i18n="home.video.title">Now watch it all move.</h2>
-                <video class="promo-video" controls preload="none" playsinline width="1280" height="720"
+                <!-- The CDN keeps a path for 30 days: name a new cut after its MD5. -->
+                <video class="promo-video" data-lang-only="en" controls preload="none" playsinline width="1280" height="720"
                        poster="images/promo-poster.webp" aria-label="GoGBA promo video" data-i18n-attr="aria-label:home.video.alt">
-                    <!-- The CDN keeps a path for 30 days: name a new cut after its MD5. -->
-                    <source src="https://dl.gogba.xyz/videos/promo-5808a7a8.mp4" type="video/mp4" />
-                    <source src="videos/promo-5808a7a8.mp4" type="video/mp4" />
+                    <source src="https://dl.gogba.xyz/videos/promo-en-6d6a234c.mp4" type="video/mp4" />
+                    <source src="videos/promo-en-6d6a234c.mp4" type="video/mp4" />
+                </video>
+                <video class="promo-video" data-lang-only="zh-Hans,zh-Hant" hidden controls preload="none" playsinline width="1280" height="720"
+                       poster="images/promo-poster.webp" aria-label="GoGBA promo video" data-i18n-attr="aria-label:home.video.alt">
+                    <source src="https://dl.gogba.xyz/videos/promo-zh-64270a05.mp4" type="video/mp4" />
+                    <source src="videos/promo-zh-64270a05.mp4" type="video/mp4" />
                 </video>
                 <div class="download-badges">
                     <a href="https://apps.apple.com/app/gogba/id6755076672" target="_blank" rel="noopener noreferrer" class="app-store-badge" data-platform="ios">

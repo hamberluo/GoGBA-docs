@@ -104,7 +104,7 @@ window.GoGBADict['en'] = {
     'reviews.r12': '<span class="hl">Pure nostalgia, thank you!</span>',
     'home.hero.title': 'Your cartridges,\nin your pocket.',
     'home.hero.description': 'Play Game Boy Advance, Game Boy Color and Game Boy games on iPhone, iPad and Android. No account needed.',
-    'home.video.label': '30 seconds',
+    'home.video.label': '24 seconds',
     'home.video.title': 'Now watch it all move.',
     'home.video.alt': 'GoGBA promo video',
     'home.f.ads.label': 'No ads · No popups',

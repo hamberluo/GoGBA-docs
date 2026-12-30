@@ -80,6 +80,8 @@
             // Traditional readers, and binding one would hide it from the other.
             var only = scoped[n].getAttribute('data-lang-only').split(',');
             scoped[n].hidden = only.indexOf(lang) === -1;
+            // A hidden video would go on playing its sound.
+            if (scoped[n].hidden && scoped[n].pause) scoped[n].pause();
         }
 
         // Shown only to readers this page has no copy for. A Chinese-only page
